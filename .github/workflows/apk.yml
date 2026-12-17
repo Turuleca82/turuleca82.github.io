@@ -51,6 +51,14 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      # Icono de la app: el mismo de la web (generado en app/android-icons a
+      # partir de public/icons). Sin esto queda el icono generico de Capacitor.
+      - name: Icono de la app
+        run: |
+          cp -r android-icons/res/. android/app/src/main/res/
+          cmp android-icons/res/mipmap-xxxhdpi/ic_launcher.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cat android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+
       # Firma fija: la clave esta guardada en el secreto ANDROID_KEYSTORE
       # (archivo .p12 en base64). Con la misma firma, cada version nueva se
       # instala encima de la anterior sin borrar los datos. Sin el secreto se
